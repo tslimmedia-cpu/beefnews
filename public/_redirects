@@ -1,0 +1,23 @@
+# BeefNews.org → BeefMaps.com/news 301 cutover
+# All beefnews.org URLs permanently redirect to their beefmaps.com/news
+# equivalents to consolidate SEO onto BeefMaps. The trailing "!" forces the
+# redirect to take precedence over the statically-built pages still in dist/.
+#
+# Order matters: first match wins, so specific rules precede the catch-all.
+
+# Homepage
+/                     https://beefmaps.com/news                    301!
+
+# Category pages: /category/business → /news/category/business
+/category/*           https://beefmaps.com/news/category/:splat    301!
+
+# Advertise → BeefMaps' own advertise page
+/advertise            https://beefmaps.com/advertise               301!
+/advertise/*          https://beefmaps.com/advertise               301!
+
+# Feeds & sitemaps
+/rss.xml              https://beefmaps.com/news/rss.xml            301!
+/news-sitemap.xml     https://beefmaps.com/news-sitemap.xml       301!
+
+# Everything else (article slugs) → /news/<slug>
+/*                    https://beefmaps.com/news/:splat             301!
